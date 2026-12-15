@@ -75,7 +75,7 @@ blowBtn.addEventListener("click", () => {
     flame.classList.add("off");
 
     cakeMessage.textContent =
-        "واااای! آرزوت برآورده بشه اوااا! 🥹💖";
+        "واااای! آرزوت برآورده بشه بابااا! 🥹💖";
 
     blowBtn.textContent = "تولدت مبارککک! 🎉";
 
