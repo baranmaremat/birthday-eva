@@ -1,110 +1,112 @@
 
-// گرفتن عناصر صفحه
-const startBtn = document.getElementById("startBtn");
-const letterBtn = document.getElementById("letterBtn");
+const giftBox = document.getElementById("giftBox");
+const giftResult = document.getElementById("giftResult");
+
+giftBox.addEventListener("click", () => {
+    giftBox.style.transform = "scale(0)";
+    giftBox.style.opacity = "0";
+
+    setTimeout(() => {
+        giftBox.style.display = "none";
+        giftResult.classList.add("show");
+        partyConfetti();
+    }, 300);
+});
+
 const envelope = document.getElementById("envelope");
-const blowBtn = document.getElementById("blowBtn");
-const flame = document.getElementById("flame");
-const cakeMessage = document.getElementById("cakeMessage");
-const giftBtn = document.getElementById("giftBtn");
-const gift = document.getElementById("gift");
-const giftMessage = document.getElementById("giftMessage");
-const againBtn = document.getElementById("againBtn");
+const letterBtn = document.getElementById("letterBtn");
+const letterPaper = document.getElementById("letterPaper");
 
-// صدای تشویق با افکت بصری!
-function celebrate() {
-    const container = document.getElementById("confetti-container");
-    const colors = [
-        "#ff4f9a",
-        "#fee440",
-        "#00bbf9",
-        "#9b5de5",
-        "#00f5d4",
-        "#ff914d"
-    ];
+letterBtn.addEventListener("click", () => {
+    const isOpen = letterPaper.classList.toggle("show");
 
-    for (let i = 0; i < 100; i++) {
-        const piece = document.createElement("div");
+    envelope.classList.toggle("open", isOpen);
 
-        piece.classList.add("confetti");
+    letterBtn.textContent = isOpen
+        ? "نامه رو ببند"
+        : "نامه رو باز کن!";
 
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.backgroundColor =
-            colors[Math.floor(Math.random() * colors.length)];
+    if (isOpen) {
+        letterPaper.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
 
-        piece.style.animationDuration =
-            (2 + Math.random() * 3) + "s";
-
-        piece.style.animationDelay =
-            Math.random() * 1.5 + "s";
-
-        piece.style.borderRadius =
-            Math.random() > 0.5 ? "50%" : "2px";
-
-        container.appendChild(piece);
-
-        setTimeout(() => {
-            piece.remove();
-        }, 5500);
+        partyConfetti();
     }
-}
+});
 
-// دکمه شروع سورپرایز
-startBtn.addEventListener("click", () => {
-    document.querySelector(".section").scrollIntoView({
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({
         behavior: "smooth"
     });
-
-    celebrate();
-});
-
-// باز کردن نامه
-letterBtn.addEventListener("click", () => {
-    envelope.classList.toggle("open");
-
-    if (envelope.classList.contains("open")) {
-        letterBtn.textContent = "ببندش 😜";
-        celebrate();
-    } else {
-        letterBtn.textContent = "نامه رو باز کن 💌";
-    }
-});
-
-// فوت کردن شمع
-blowBtn.addEventListener("click", () => {
-    flame.classList.add("off");
-
-    cakeMessage.textContent =
-        "واااای! آرزوت برآورده بشه بابااا! 🥹💖";
-
-    blowBtn.textContent = "تولدت مبارککک! 🎉";
-
-    celebrate();
-});
-
-// باز کردن هدیه
-function openGift() {
-    giftMessage.classList.add("show");
-    gift.querySelector(".gift-emoji").textContent = "🎊";
-    giftBtn.textContent = "سورپرایزت مبارک! 💗";
-
-    celebrate();
-
-    giftMessage.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
 }
 
-giftBtn.addEventListener("click", openGift);
-gift.addEventListener("click", openGift);
+// PARTY CONFETTI
+function partyConfetti() {
 
-// جشن دوباره
-againBtn.addEventListener("click", () => {
-    celebrate();
+    const symbols = ["🎉", "✨", "★", "🎀", "✦", "💗", "🎊"];
 
+    for (let i = 0; i < 55; i++) {
+
+        const item = document.createElement("span");
+
+        item.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        item.style.position = "fixed";
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.top = "-30px";
+        item.style.fontSize = (15 + Math.random() * 20) + "px";
+        item.style.zIndex = "9999";
+        item.style.pointerEvents = "none";
+
+        document.body.appendChild(item);
+
+        const duration = 1800 + Math.random() * 2200;
+
+        item.animate([
+            {
+                transform: "translateY(0) rotate(0deg)",
+                opacity: 1
+            },
+            {
+                transform:
+                    `translate(${Math.random() * 150 - 75}px, ${window.innerHeight + 80}px) rotate(700deg)`,
+                opacity: 0
+            }
+        ], {
+            duration: duration,
+            easing: "ease-in"
+        });
+
+        setTimeout(() => item.remove(), duration);
+    }
+}
+
+// FLOATING BACKGROUND STARS
+const bg = document.getElementById("confettiBg");
+
+for (let i = 0; i < 20; i++) {
+    const star = document.createElement("span");
+
+    star.textContent = "✦";
+    star.style.position = "absolute";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.opacity = ".12";
+    star.style.fontSize = "20px";
+    star.style.pointerEvents = "none";
+
+    bg.appendChild(star);
+}
+
+// BACK TO THE PARTY
+document.getElementById("againBtn").addEventListener("click", () => {
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
+    partyConfetti();
 });

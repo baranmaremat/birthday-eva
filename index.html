@@ -4,144 +4,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تولدت مبارک بابا! 🎂</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap"
+    <title>AISA'S BIRTHDAY ✦</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&family=Space+Mono:wght@700&display=swap"
         rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="balloons">
-        <span>🎈</span><span>🎈</span><span>🎈</span>
-        <span>🎈</span><span>🎈</span><span>🎈</span>
-    </div>
+    <div class="confetti-bg" id="confettiBg"></div>
 
-    <header class="hero">
-        <div class="badge">🎉 TODAY IS YOUR DAY 🎉</div>
+    <nav class="navbar">
+        <div class="brand">AISA'S <span>★</span> DAY</div>
+        <div class="nav-date">THE BIRTHDAY EDITION / 2026</div>
+    </nav>
 
-        <h1>
-            تولدت مبارک
-            <span class="name">باباااا! 💗</span>
-        </h1>
-
-        <p class="subtitle">
-            یه نفر امروز یک سال خفن‌تر و بزرگتر شده! 😂
-        </p>
-
-        <button class="main-btn" id="startBtn">
-            آماده‌ای سورپرایز بشی؟ 🎁
-        </button>
-
-        <div class="scroll-text">اسکرول کن پایین‌تر ↓</div>
-    </header>
-
+    <!-- HERO -->
     <main>
-        <!-- بخش نامه -->
-        <section class="section">
-            <div class="section-title">
-                <span>💌</span>
-                <h2>یه نامه مخصوص تو!</h2>
+
+        <section class="hero" id="home">
+
+            <div class="floating f1">✦</div>
+            <div class="floating f2">★</div>
+            <div class="floating f3">🎀</div>
+            <div class="floating f4">✧</div>
+
+            <div class="hero-sticker sticker-top">IT'S YOUR DAY!</div>
+
+            <div class="hero-content">
+
+                <p class="tiny-title">HEY AISA, LOOK AT THIS!!</p>
+
+                <h1>
+                    HAPPY
+                    <span>BIRTHDAY</span>
+                </h1>
+
+                <div class="name-tag">✷ AISA ✷</div>
+
+                <p class="hero-description">
+                    امروز دنیا یه دلیل اضافه برای جشن گرفتن داره!
+                    <br>
+                    و اون دلیل، خودِ تویییی! 🖤
+                </p>
+
+                <button class="party-btn" onclick="scrollToSection('gift')">
+                    بیا جشنو شروع کنیم!
+                    <span>↓</span>
+                </button>
+
             </div>
 
-            <div class="letter-card">
-                <div class="envelope" id="envelope">
-                    <div class="envelope-back"></div>
-                    <div class="letter">
-                        <h3>باباا جونمممم! 💕</h3>
-                        <p>
-                            تولدت مبارک به یکی از خاص‌ترین آدم‌های دنیا!
-                            امیدوارم همیشه بخندی، همیشه شاد باشی و هیچ‌وقت
-                            ناراحتی رو تو چهرت نبینم !💗
-                        </p>
-                        <p>
-                            امروز روز توئه، پس حق داری هر چقدر خواستی
-                            بخوابی و کیک بخوری و استراحت کنی! 🍰
-                        </p>
-                        <strong>دوستت دارم بابا جونمممم ! 💗</strong>
-                    </div>
-                    <div class="envelope-front"></div>
-                    <div class="envelope-flap"></div>
-                    <div class="heart">💗</div>
+            <div class="hero-cake">
+                <div class="cake-candle">🕯️</div>
+                <div class="cake-emoji">🎂</div>
+                <span class="cake-caption">MAKE A WISH!</span>
+            </div>
+
+            <div class="side-note">ANOTHER YEAR OF BEING ICONIC ★</div>
+
+        </section>
+
+
+        <!-- GIFT -->
+        <section class="gift-section" id="gift">
+
+            <div class="section-label">01 / YOUR PRESENT</div>
+
+            <h2>یه کادوی کوچولووو<br>برای تو 🎁</h2>
+
+            <p class="section-desc">
+                خب خب، ببینیم توی این کادو چی قایم شده...
+            </p>
+
+            <button class="gift-box" id="giftBox" aria-label="باز کردن کادو">
+                <span class="gift-ribbon">🎀</span>
+                <span class="gift-emoji">🎁</span>
+                <span class="gift-tap">TAP TO OPEN!</span>
+            </button>
+
+            <div class="gift-result" id="giftResult">
+                <div class="gift-sparkle">✧ ✦ ✧</div>
+                <h3>سورپررررایز! 🎉</h3>
+                <p>
+                    کادوی امسال من برای تو یه عالمه روز خوب،
+                    خنده‌های بلند، موسیقی‌های خفن و خاطره‌هاییه
+                    که قراره بعداً با هم تعریفشون کنیم!
+                </p>
+                <div class="gift-sparkle">★ ★ ★</div>
+            </div>
+
+        </section>
+
+
+        <!-- AISAS WORLD -->
+        <section class="interests-section">
+
+            <div class="section-label">02 / THINGS YOU LOVE</div>
+
+            <h2>چیزایی که آیسا رو<br>آیسا می‌کنن! ⚡</h2>
+
+            <div class="interest-grid">
+
+                <div class="interest-card anime-card">
+                    <span class="interest-emoji">⚔️</span>
+                    <span class="interest-small">SOUL SOCIETY</span>
+                    <h3>BLEACH</h3>
+                    <p>بانکایــــییی!</p>
                 </div>
 
-                <button class="pink-btn" id="letterBtn">
-                    نامه رو باز کن 💌
-                </button>
+                <div class="interest-card hikaru-card">
+                    <span class="interest-emoji">🌲</span>
+                    <span class="interest-small">SUMMER MYSTERY</span>
+                    <h3>HIKARU</h3>
+                    <p>یه تابستون فراموش‌نشدنی</p>
+                </div>
+
+                <div class="interest-card rock-card">
+                    <span class="interest-emoji">🤘</span>
+                    <span class="interest-small">LOUDER PLEASE</span>
+                    <h3>ROCK & METAL</h3>
+                    <p>صدا رو ببر بالاتر!</p>
+                </div>
+
+                <div class="interest-card guitar-card">
+                    <span class="interest-emoji">🎸</span>
+                    <span class="interest-small">SIX STRINGS</span>
+                    <h3>GUITAR</h3>
+                    <p>زندگی با صدای گیتار بهتره</p>
+                </div>
+
             </div>
+
+            <div class="interest-footer">
+                <span>NO BORING DAYS.</span>
+                <span>JUST GOOD MUSIC & GOOD STORIES.</span>
+            </div>
+
         </section>
 
-        <!-- بخش کیک -->
-        <section class="section cake-section">
-            <div class="section-title">
-                <span>🎂</span>
-                <h2>وقت آرزو کردنه!</h2>
+
+        <!-- BIRTHDAY LETTER -->
+        <section class="letter-section" id="letter">
+
+            <div class="section-label">03 / A LITTLE MESSAGE</div>
+
+            <h2>یه نامه برای<br>دختر تولدی! 💌</h2>
+
+            <p class="section-desc">
+                این یکی رو باید خودت باز کنی.
+            </p>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-letter">FOR AISA ♡</div>
+                <div class="envelope-front"></div>
+                <div class="envelope-seal">★</div>
             </div>
 
-            <p>چشماتو ببند، آرزو کن و شمع‌ها رو فوت کن! 🥹</p>
-
-            <div class="cake">
-                <div class="flame" id="flame">🔥</div>
-                <div class="candle"></div>
-                <div class="cake-top"></div>
-                <div class="cake-middle"></div>
-                <div class="cake-bottom"></div>
-                <div class="cake-plate"></div>
-            </div>
-
-            <button class="main-btn" id="blowBtn">
-                فوت کنننن! 💨
+            <button class="letter-btn" id="letterBtn">
+                نامه رو باز کن!
             </button>
 
-            <p id="cakeMessage" class="cake-message"></p>
-        </section>
+            <div class="letter-paper" id="letterPaper">
 
-        <!-- بخش هدیه -->
-        <section class="section">
-            <div class="section-title">
-                <span>🎁</span>
-                <h2>یه هدیه مخفی دارم!</h2>
-            </div>
+                <div class="paper-decoration">✦ HAPPY BIRTHDAY ✦</div>
 
-            <p>ولی اول باید روش کلیک کنی... 😏</p>
+                <h3>آیسااااااا 🖤</h3>
 
-            <div class="gift" id="gift">
-                <div class="gift-emoji">🎁</div>
-            </div>
-
-            <button class="pink-btn" id="giftBtn">
-                بازش کننن! 😍
-            </button>
-
-            <div class="gift-message" id="giftMessage">
-                <h2>سوپرایزززز! 🎉</h2>
                 <p>
-                    بابااااااا! امیدوارم امسال برات پر از اتفاق‌های قشنگ،
-                    خنده‌های بلند، موفقیت‌های بزرگ و کلی خاطرات خوبب باشه! 💖
+                    تولدت مباررررککککک! 🎂
+                    <br><br>
+                    امیدوارم سال جدید زندگیت پر از اتفاقای
+                    عجیب و قشنگ، آهنگای خفن، انیمه‌های فوق‌العاده
+                    و کلی لحظه‌ای باشه که از ته دل خوشحالت کنن.
+                    <br><br>
+                    امیدوارم همیشه فرصت کنی چیزایی که عاشقشونی
+                    رو تجربه کنی، کلی بخندی و به هر چیزی که
+                    می‌خوای برسی.
+                    <br><br>
+                    خوشحالم که تو رو می‌شناسم و امیدوارم
+                    کلی خاطره خفن دیگه با هم بسازیم.
+                    <br><br>
+                    خلاصه که این سال جدید باید حسابی بهت خوش بگذره!
+                    <br><br>
+                    تولدت مبارک آیساااااااااا! 🎀
                 </p>
-                <h3>تو لایق بهترین‌هایی! 🌈</h3>
+
+                <div class="paper-sign">با کلی آرزوی خوب، باران ★</div>
+
             </div>
+
         </section>
 
-        <!-- پایان -->
+
+        <!-- FINAL -->
         <section class="final-section">
-            <div class="rainbow">🌈✨🌸✨🌈</div>
-            <h1>تولدت مبارک بابا! 💗</h1>
-            <p>امیدوارم همیشه دلت شاد و لبت خندون باشه!</p>
-            <p class="final-small">با کلی عشق، برای بهترین بابای دنیا 💕</p>
-            <button class="main-btn" id="againBtn">
-                دوباره جشن بگیریم؟ 🎊
+
+            <div class="final-stars">✦ ✧ ★ ✦ ✧</div>
+
+            <p class="final-small">THE PARTY IS NOT OVER...</p>
+
+            <h2>
+                THIS IS<br>
+                <span>YOUR YEAR!</span>
+            </h2>
+
+            <p class="final-persian">
+                یه سال جدید، یه عالمه ماجراجویی جدید!
+                <br>
+                بدرخش آیساااا ✨
+            </p>
+
+            <div class="final-sticker">BEST DAY EVER!!</div>
+
+            <button class="again-btn" id="againBtn">
+                دوباره جشن بگیریم؟ 🎉
             </button>
+
         </section>
+
     </main>
 
-    <div id="confetti-container"></div>
-
     <footer>
-        Made with 💗 just for Eva
+        <div class="footer-logo">AISA <span>★</span> BIRTHDAY</div>
+        <p>MADE WITH LOVE & A LITTLE BIT OF ROCK MUSIC.</p>
+        <p class="footer-credit">A LITTLE BIRTHDAY PROJECT BY BARAN ♡</p>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 
 </html>
